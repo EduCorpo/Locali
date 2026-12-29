@@ -5,9 +5,9 @@ const DEMO_ITEMS = Array.from({ length: 10 }, (_, i) => ({
 
 const AUTOPLAY_MS = 5000;
 // Смещение центров карточек (px) по расстоянию от активной; дальше 2 не показываем
-const OFFSET_X = [0, 210, 380];
+const OFFSET_X = [0, 240, 430];
 // Ширина, при которой карусель выглядит как в макете; меньше — масштабируем
-const REFERENCE_WIDTH = 1000;
+const REFERENCE_WIDTH = 1200;
 const SWIPE_THRESHOLD = 40;
 
 const carouselRoot = document.querySelector(".carousel");
@@ -70,19 +70,23 @@ function initCarousel(root, items) {
   }
 
   function render() {
-    track.style.setProperty(
-      "--scale",
-      Math.min(1, track.clientWidth / REFERENCE_WIDTH)
-    );
+    // Масштаб применяется к каждому слайду, а не к треку: иначе обрезка краёв становится неравномерной
+    const scale = Math.min(1, track.clientWidth / REFERENCE_WIDTH);
+    // На корне блока, чтобы масштаб был доступен и треку, и стрелкам
+    root.style.setProperty("--scale", scale);
 
     slides.forEach((el, i) => {
       const d = distance(i);
       const abs = Math.abs(d);
       if (abs < OFFSET_X.length) {
         el.dataset.distance = abs;
-        el.style.setProperty("--x", `${Math.sign(d) * OFFSET_X[abs]}px`);
+        // Смещение тоже масштабируем, чтобы слайды сохраняли расстояния между собой
+        el.style.setProperty("--x", `${Math.sign(d) * OFFSET_X[abs] * scale}px`);
       } else {
+        // Скрытые слайды уводим за край, иначе при переходе через конец они проезжают через всю карусель
         el.dataset.distance = "hidden";
+        const side = d < 0 ? -1 : 1;
+        el.style.setProperty("--x", `${side * (OFFSET_X[OFFSET_X.length - 1] + 200) * scale}px`);
       }
     });
 
