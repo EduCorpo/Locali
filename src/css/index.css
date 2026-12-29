@@ -1,0 +1,35 @@
+﻿/* Подключение стилей секций: каждая секция лежит в sections/ */
+@import url("./sections/header.css");
+@import url("./sections/carousel.css");
+@import url("./sections/content.css");
+
+/* Размеры считаем с учётом рамки и отступов, чтобы не ломать ширину блоков */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;                       /* убираем отступы браузера по умолчанию */
+  min-height: 100vh;               /* страница занимает минимум всю высоту окна */
+  background: #f2ead9;             /* цвет фона макета (бежевый) */
+  font-family: Roboto, Arial, sans-serif; /* шрифт, если Roboto не установлен, то Arial */
+  color: #000;                     /* цвет текста по умолчанию */
+}
+
+a {
+  color: inherit;                  /* ссылки наследуют цвет текста родителя */
+}
+
+/* Плейсхолдер: белый прямоугольник с чёрным текстом */
+.placeholder {
+  display: flex;                   /* включаем flex, чтобы центрировать текст */
+  align-items: center;             /* центрирование по вертикали */
+  justify-content: center;         /* центрирование по горизонтали */
+  background: #fff;                /* белый фон плейсхолдера */
+  color: #000;                     /* чёрный текст */
+  border: 2px solid #b5c9a8;       /* светло-зелёная рамка толщиной 2px */
+  border-radius: 8px;              /* скругление углов */
+  text-align: center;              /* выравнивание текста внутри строки */
+}

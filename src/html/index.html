@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Главная</title>
+  <link rel="stylesheet" href="../css/index.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__logo placeholder">Лого</div>
+    <nav class="header__nav">
+      <a href="#">Регистрация</a>
+      <span class="header__dot">•</span>
+      <a href="#">Войти</a>
+      <div class="header__avatar placeholder">Аватар</div>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section class="carousel" role="region" aria-roledescription="carousel" aria-label="Акции и события" tabindex="0">
+      <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Назад">&#8249;</button>
+      <div class="carousel__track"></div>
+      <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Вперёд">&#8250;</button>
+      <div class="carousel__dots"></div>
+    </section>
+
+    <section class="content">
+      <div class="map">
+        <span class="map__label">Карта мест</span>
+        <div class="map__body placeholder">Карта</div>
+      </div>
+
+      <div class="cards">
+        <article class="card placeholder">
+          <a class="card__link" href="#">Подробнее</a>
+        </article>
+        <article class="card placeholder">
+          <a class="card__link" href="#">Подробнее</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script src="../js/sections/carousel.js"></script>
+</body>
+</html>

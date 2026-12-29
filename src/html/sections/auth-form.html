@@ -1,0 +1,39 @@
+<!-- Единый блок авторизации: модификатор --login или --register задаётся на корневом элементе -->
+<section class="auth-form auth-form--login">
+  <h1 class="auth-form__title">
+    <span class="auth-form__only-login">Вход</span>
+    <span class="auth-form__only-register">Регистрация</span>
+  </h1>
+
+  <form class="auth-form__form" action="#" method="post">
+    <label class="auth-form__field auth-form__only-register">
+      <span>Имя</span>
+      <input type="text" name="name" autocomplete="name">
+    </label>
+
+    <label class="auth-form__field">
+      <span>Почта</span>
+      <input type="email" name="email" autocomplete="email" required>
+    </label>
+
+    <label class="auth-form__field">
+      <span>Пароль</span>
+      <input type="password" name="password" autocomplete="current-password" required>
+    </label>
+
+    <label class="auth-form__field auth-form__only-register">
+      <span>Повторите пароль</span>
+      <input type="password" name="password_repeat" autocomplete="new-password">
+    </label>
+
+    <button class="auth-form__submit" type="submit">
+      <span class="auth-form__only-login">Войти</span>
+      <span class="auth-form__only-register">Зарегистрироваться</span>
+    </button>
+  </form>
+
+  <p class="auth-form__switch">
+    <span class="auth-form__only-login">Нет аккаунта? <a href="register.html">Регистрация</a></span>
+    <span class="auth-form__only-register">Уже есть аккаунт? <a href="login.html">Войти</a></span>
+  </p>
+</section>
